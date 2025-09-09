@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d3557" />
+  <title>Corazon de tinta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" data-route>
+        <span class="brand-logo" aria-hidden="true">📚</span>
+        <span class="brand-name">Corazon de tinta</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <button class="nav-toggle" id="navToggle" aria-controls="navMenu" aria-expanded="false">☰</button>
+        <ul id="navMenu">
+          <li><a href="#home" data-route>Inicio</a></li>
+          <li><a href="#catalog" data-route>Categorías</a></li>
+          <li><a href="#cart" data-route>Carrito <span class="cart-count" id="navCartCount">0</span></a></li>
+          <li><a href="#profile" data-route>Perfil</a></li>
+          <li><a href="#support" data-route>Soporte</a></li>
+          <li><a href="#terms" data-route>Términos</a></li>
+          <li class="auth-link"><a href="#login" data-route id="navAuth">Ingresar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main container">
+    <!-- Inicio -->
+    <section id="home" class="route-section" data-route-section>
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Descubre, lee y disfruta</h1>
+          <p>Explora miles de libros en nuestra librería digital con compras seguras y envío rápido.</p>
+          <form id="globalSearchForm" class="search-form" role="search">
+            <input type="search" id="globalSearchInput" placeholder="Buscar por título o autor..." aria-label="Buscar libros" />
+            <button type="submit" class="btn primary">Buscar</button>
+          </form>
+        </div>
+      </div>
+      <section class="home-highlights">
+        <h2>Novedades</h2>
+        <div id="homeHighlights" class="grid books-grid" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <!-- Catálogo / Categorías -->
+    <section id="catalog" class="route-section" data-route-section hidden>
+      <header class="section-header">
+        <h2>Catálogo</h2>
+        <div class="catalog-controls">
+          <div class="chip-group" id="categoryChips" aria-label="Filtrar por categoría"></div>
+          <div class="sort">
+            <label for="sortSelect">Ordenar:</label>
+            <select id="sortSelect">
+              <option value="relevance">Relevancia</option>
+              <option value="priceAsc">Precio: menor a mayor</option>
+              <option value="priceDesc">Precio: mayor a menor</option>
+              <option value="titleAsc">Título: A-Z</option>
+              <option value="titleDesc">Título: Z-A</option>
+            </select>
+          </div>
+        </div>
+      </header>
+      <div id="catalogGrid" class="grid books-grid" aria-live="polite"></div>
+      <div id="catalogEmpty" class="empty-state" hidden>
+        <p>No se encontraron resultados.</p>
+      </div>
+    </section>
+
+    <!-- Carrito -->
+    <section id="cart" class="route-section" data-route-section hidden>
+      <header class="section-header">
+        <h2>Carrito</h2>
+      </header>
+      <div class="cart-layout">
+        <div class="cart-items" id="cartItems" aria-live="polite"></div>
+        <aside class="cart-summary">
+          <h3>Resumen</h3>
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd id="subtotalAmount">$0,00</dd></div>
+            <div><dt>Envío</dt><dd id="shippingAmount">$0,00</dd></div>
+            <div class="total"><dt>Total</dt><dd id="totalAmount">$0,00</dd></div>
+          </dl>
+          <button id="toCheckoutBtn" class="btn primary full">Ir a pagar</button>
+          <p class="hint">Al continuar aceptas los <a href="#terms" data-route>Términos y Condiciones</a>.</p>
+        </aside>
+      </div>
+      <div id="cartEmpty" class="empty-state" hidden>
+        <p>Tu carrito está vacío.</p>
+        <a href="#catalog" class="btn">Explorar libros</a>
+      </div>
+    </section>
+
+    <!-- Checkout / Pasarela de pago (simulada) -->
+    <section id="checkout" class="route-section" data-route-section hidden>
+      <header class="section-header">
+        <h2>Pago</h2>
+      </header>
+      <div class="checkout-layout">
+        <form id="checkoutForm" class="card" novalidate>
+          <h3>Datos de envío</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">Nombre completo</label>
+              <input type="text" id="fullName" required />
+            </div>
+            <div class="field">
+              <label for="address">Dirección</label>
+              <input type="text" id="address" required />
+            </div>
+            <div class="field">
+              <label for="city">Ciudad</label>
+              <input type="text" id="city" required />
+            </div>
+            <div class="field">
+              <label for="zip">Código Postal</label>
+              <input type="text" id="zip" required />
+            </div>
+          </div>
+
+          <h3>Pago</h3>
+          <div class="card" style="background:transparent;border:none;padding:0;margin:.2rem 0 .6rem">
+            <p class="hint">El pago se procesa de forma segura con Stripe. Serás redirigido a la página de pago.</p>
+          </div>
+
+          <div class="field checkbox">
+            <input type="checkbox" id="acceptTerms" />
+            <label for="acceptTerms">Acepto los <a href="#terms" data-route>Términos y Condiciones</a></label>
+          </div>
+
+          <button type="submit" class="btn primary full" id="payBtn">Ir a pagar</button>
+          <p class="hint">Pasarela de pago real (Stripe) en modo prueba.</p>
+        </form>
+
+        <aside class="card order-summary">
+          <h3>Resumen del pedido</h3>
+          <div id="checkoutItems"></div>
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd id="coSubtotal">$0,00</dd></div>
+            <div><dt>Envío</dt><dd id="coShipping">$0,00</dd></div>
+            <div class="total"><dt>Total</dt><dd id="coTotal">$0,00</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div id="checkoutSuccess" class="success-state card" hidden>
+        <h3>¡Pago realizado con éxito!</h3>
+        <p>Tu pedido ha sido registrado. Puedes verlo en tu <a href="#profile" data-route>Perfil</a>.</p>
+        <a href="#catalog" class="btn">Seguir comprando</a>
+      </div>
+    </section>
+
+    <!-- Perfil de usuario -->
+    <section id="profile" class="route-section" data-route-section hidden>
+      <header class="section-header">
+        <h2>Perfil</h2>
+      </header>
+      <div id="profileContent" class="profile"></div>
+    </section>
+
+    <!-- Login / Registro -->
+    <section id="login" class="route-section" data-route-section hidden>
+      <header class="section-header">
+        <h2>Acceso</h2>
+      </header>
+      <div class="auth-forms">
+        <form id="loginForm" class="card" novalidate>
+          <h3>Ingresar</h3>
+          <div class="field">
+            <label for="loginEmail">Correo</label>
+            <input type="email" id="loginEmail" required />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Contraseña</label>
+            <input type="password" id="loginPassword" minlength="6" required />
+          </div>
+          <button type="submit" class="btn primary full">Ingresar</button>
+        </form>
+
+        <form id="registerForm" class="card" novalidate>
+          <h3>Crear cuenta</h3>
+          <div class="field">
+            <label for="regName">Nombre</label>
+            <input type="text" id="regName" required />
+          </div>
+          <div class="field">
+            <label for="regEmail">Correo</label>
+            <input type="email" id="regEmail" required />
+          </div>
+          <div class="field">
+            <label for="regPassword">Contraseña</label>
+            <input type="password" id="regPassword" minlength="6" required />
+          </div>
+          <button type="submit" class="btn full">Registrarme</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Términos y Condiciones -->
+    <section id="terms" class="route-section" data-route-section hidden>
+      <header class="section-header">
+        <h2>Términos y Condiciones</h2>
+      </header>
+      <article class="card prose">
+        <h3>Condiciones de uso</h3>
+        <p>Al utilizar esta plataforma aceptas nuestras políticas de compra, envío, devoluciones y privacidad. Esta es una demo funcional para uso local sin procesamiento de pagos real.</p>
+        <h3>Compras y devoluciones</h3>
+        <p>Las compras realizadas en la plataforma generan un pedido almacenado en tu perfil. Puedes solicitar cancelación dentro de las 24 horas mientras el pedido no haya sido enviado.</p>
+        <h3>Privacidad</h3>
+        <p>Los datos ingresados se almacenan localmente en tu navegador con fines de demostración.</p>
+        <h3>Soporte</h3>
+        <p>Para cualquier consulta, utiliza la sección de soporte.</p>
+      </article>
+    </section>
+
+    <!-- Soporte / Contacto -->
+    <section id="support" class="route-section" data-route-section hidden>
+      <header class="section-header">
+        <h2>Soporte</h2>
+      </header>
+      <div class="support-grid">
+        <section class="card">
+          <h3>Contáctanos</h3>
+          <form id="supportForm" novalidate>
+            <div class="field">
+              <label for="supName">Nombre</label>
+              <input type="text" id="supName" required />
+            </div>
+            <div class="field">
+              <label for="supEmail">Correo</label>
+              <input type="email" id="supEmail" required />
+            </div>
+            <div class="field">
+              <label for="supMsg">Mensaje</label>
+              <textarea id="supMsg" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn">Enviar</button>
+          </form>
+        </section>
+        <aside class="card">
+          <h3>Información</h3>
+          <ul class="contact-list">
+            <li><strong>Correo:</strong> soporte@libreriaweb.test</li>
+            <li><strong>Teléfono:</strong> +54 11 5555-5555</li>
+            <li><strong>Horario:</strong> Lun-Vie 9:00 a 18:00</li>
+            <li><strong>Redes:</strong> @libreriaweb</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Librería Web. Todos los derechos reservados.</p>
+      <nav aria-label="Legal">
+        <a href="#terms" data-route>Términos</a>
+        <a href="#support" data-route>Soporte</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
