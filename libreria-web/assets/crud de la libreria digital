@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librería Corazón de Tinta - CRUD</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 30px;
+        }
+        h1 {
+            color: #764ba2;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .form-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-add {
+            background: #667eea;
+            color: white;
+            flex: 1;
+        }
+        .btn-add:hover {
+            background: #5568d3;
+        }
+        .btn-clear {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-clear:hover {
+            background: #c0392b;
+        }
+        .books-section {
+            margin-top: 30px;
+        }
+        .book-card {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .book-card h3 {
+            color: #764ba2;
+            margin-bottom: 8px;
+        }
+        .book-info {
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .book-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-edit, .btn-delete {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        .btn-edit {
+            background: #3498db;
+            color: white;
+        }
+        .btn-edit:hover {
+            background: #2980b9;
+        }
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+        .empty-message {
+            text-align: center;
+            color: #999;
+            padding: 30px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Librería Corazón de Tinta</h1>
+        
+        <div class="form-section">
+            <h2 style="margin-bottom: 20px; color: #764ba2;">Agregar Libro</h2>
+            <div class="form-group">
+                <label for="titulo">Título:</label>
+                <input type="text" id="titulo" placeholder="Ej: El Quijote">
+            </div>
+            <div class="form-group">
+                <label for="autor">Autor:</label>
+                <input type="text" id="autor" placeholder="Ej: Miguel de Cervantes">
+            </div>
+            <div class="form-group">
+                <label for="año">Año de Publicación:</label>
+                <input type="number" id="año" placeholder="Ej: 1605">
+            </div>
+            <div class="form-group">
+                <label for="genero">Género:</label>
+                <input type="text" id="genero" placeholder="Ej: Novela">
+            </div>
+            <div class="form-group">
+                <label for="descripcion">Descripción:</label>
+                <textarea id="descripcion" placeholder="Descripción del libro..."></textarea>
+            </div>
+            <div class="button-group">
+                <button class="btn-add" onclick="agregarLibro()">Agregar Libro</button>
+                <button class="btn-clear" onclick="limpiarFormulario()">Limpiar</button>
+            </div>
+        </div>
+
+        <div class="books-section">
+            <h2 style="color: #764ba2; margin-bottom: 20px;">Libros</h2>
+            <div id="listaLibros" class="empty-message">No hay libros registrados</div>
+        </div>
+    </div>
+
+    <script>
+        let libros = JSON.parse(localStorage.getItem('libros')) || [];
+        let editandoId = null;
+
+        function agregarLibro() {
+            const titulo = document.getElementById('titulo').value;
+            const autor = document.getElementById('autor').value;
+            const año = document.getElementById('año').value;
+            const genero = document.getElementById('genero').value;
+            const descripcion = document.getElementById('descripcion').value;
+
+            if (!titulo || !autor || !año || !genero) {
+                alert('Por favor, completa todos los campos');
+                return;
+            }
+
+            if (editandoId) {
+                const libro = libros.find(l => l.id === editandoId);
+                libro.titulo = titulo;
+                libro.autor = autor;
+                libro.año = año;
+                libro.genero = genero;
+                libro.descripcion = descripcion;
+                editandoId = null;
+            } else {
+                const libro = {
+                    id: Date.now(),
+                    titulo,
+                    autor,
+                    año,
+                    genero,
+                    descripcion
+                };
+                libros.push(libro);
+            }
+
+            localStorage.setItem('libros', JSON.stringify(libros));
+            limpiarFormulario();
+            mostrarLibros();
+        }
+
+        function editarLibro(id) {
+            const libro = libros.find(l => l.id === id);
+            document.getElementById('titulo').value = libro.titulo;
+            document.getElementById('autor').value = libro.autor;
+            document.getElementById('año').value = libro.año;
+            document.getElementById('genero').value = libro.genero;
+            document.getElementById('descripcion').value = libro.descripcion;
+            editandoId = id;
+            document.querySelector('.btn-add').textContent = 'Actualizar Libro';
+            window.scrollTo(0, 0);
+        }
+
+        function eliminarLibro(id) {
+            if (confirm('¿Estás seguro de que deseas eliminar este libro?')) {
+                libros = libros.filter(l => l.id !== id);
+                localStorage.setItem('libros', JSON.stringify(libros));
+                mostrarLibros();
+            }
+        }
+
+        function limpiarFormulario() {
+            document.getElementById('titulo').value = '';
+            document.getElementById('autor').value = '';
+            document.getElementById('año').value = '';
+            document.getElementById('genero').value = '';
+            document.getElementById('descripcion').value = '';
+            editandoId = null;
+            document.querySelector('.btn-add').textContent = 'Agregar Libro';
+        }
+
+        function mostrarLibros() {
+            const contenedor = document.getElementById('listaLibros');
+            if (libros.length === 0) {
+                contenedor.innerHTML = '<div class="empty-message">No hay libros registrados</div>';
+                return;
+            }
+
+            contenedor.innerHTML = libros.map(libro => `
+                <div class="book-card">
+                    <h3>${libro.titulo}</h3>
+                    <div class="book-info"><strong>Autor:</strong> ${libro.autor}</div>
+                    <div class="book-info"><strong>Año:</strong> ${libro.año}</div>
+                    <div class="book-info"><strong>Género:</strong> ${libro.genero}</div>
+                    <div class="book-info"><strong>Descripción:</strong> ${libro.descripcion}</div>
+                    <div class="book-actions">
+                        <button class="btn-edit" onclick="editarLibro(${libro.id})">Editar</button>
+                        <button class="btn-delete" onclick="eliminarLibro(${libro.id})">Eliminar</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        mostrarLibros();
+    </script>
+</body>
+</html>
