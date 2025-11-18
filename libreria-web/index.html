@@ -1,274 +1,486 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1d3557" />
-  <title>Corazon de tinta</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibroDigital - Tu Librería Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        nav a:hover {
+            opacity: 0.8;
+        }
+        
+        .search-bar {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-bar input {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            width: 250px;
+        }
+        
+        .search-bar button {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .search-bar button:hover {
+            background: #764ba2;
+        }
+        
+        .cart-icon {
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .banner h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .banner p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .banner button {
+            padding: 12px 30px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .banner button:hover {
+            transform: scale(1.05);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .filter-group label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .filter-group select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .book-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .book-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .book-info {
+            padding: 15px;
+        }
+        
+        .book-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 8px;
+            height: 40px;
+            overflow: hidden;
+        }
+        
+        .book-author {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        
+        .book-rating {
+            color: #ffc107;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .book-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .book-price .original {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+        
+        .add-to-cart:hover {
+            background: #764ba2;
+        }
+        
+        .categories {
+            margin-bottom: 40px;
+        }
+        
+        .categories h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .category-item {
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .category-item:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-section a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+            color: #bbb;
+        }
+    </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#home" data-route>
-        <span class="brand-logo" aria-hidden="true">📚</span>
-        <span class="brand-name">Corazon de tinta</span>
-      </a>
-      <nav class="main-nav" aria-label="Principal">
-        <button class="nav-toggle" id="navToggle" aria-controls="navMenu" aria-expanded="false">☰</button>
-        <ul id="navMenu">
-          <li><a href="#home" data-route>Inicio</a></li>
-          <li><a href="#catalog" data-route>Categorías</a></li>
-          <li><a href="#cart" data-route>Carrito <span class="cart-count" id="navCartCount">0</span></a></li>
-          <li><a href="#profile" data-route>Perfil</a></li>
-          <li><a href="#support" data-route>Soporte</a></li>
-          <li><a href="#terms" data-route>Términos</a></li>
-          <li class="auth-link"><a href="#login" data-route id="navAuth">Ingresar</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main class="site-main container">
-    <!-- Inicio -->
-    <section id="home" class="route-section" data-route-section>
-      <div class="hero">
-        <div class="hero-text">
-          <h1>Descubre, lee y disfruta</h1>
-          <p>Explora miles de libros en nuestra librería digital con compras seguras y envío rápido.</p>
-          <form id="globalSearchForm" class="search-form" role="search">
-            <input type="search" id="globalSearchInput" placeholder="Buscar por título o autor..." aria-label="Buscar libros" />
-            <button type="submit" class="btn primary">Buscar</button>
-          </form>
+    <header>
+        <div class="header-container">
+            <div class="logo">📚 LibroDigital</div>
+            <nav>
+                <a href="#inicio">Inicio</a>
+                <a href="#categorias">Categorías</a>
+                <a href="#ofertas">Ofertas</a>
+                <a href="#contacto">Contacto</a>
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar libros...">
+                    <button>Buscar</button>
+                </div>
+                <div class="cart-icon">🛒 Carrito</div>
+            </nav>
         </div>
-      </div>
-      <section class="home-highlights">
-        <h2>Novedades</h2>
-        <div id="homeHighlights" class="grid books-grid" aria-live="polite"></div>
-      </section>
+    </header>
+
+    <section class="banner">
+        <h1>Bienvenido a LibroDigital</h1>
+        <p>Descubre miles de libros digitales a tu alcance</p>
+        <button>Explorar Catálogo</button>
     </section>
 
-    <!-- Catálogo / Categorías -->
-    <section id="catalog" class="route-section" data-route-section hidden>
-      <header class="section-header">
-        <h2>Catálogo</h2>
-        <div class="catalog-controls">
-          <div class="chip-group" id="categoryChips" aria-label="Filtrar por categoría"></div>
-          <div class="sort">
-            <label for="sortSelect">Ordenar:</label>
-            <select id="sortSelect">
-              <option value="relevance">Relevancia</option>
-              <option value="priceAsc">Precio: menor a mayor</option>
-              <option value="priceDesc">Precio: mayor a menor</option>
-              <option value="titleAsc">Título: A-Z</option>
-              <option value="titleDesc">Título: Z-A</option>
-            </select>
-          </div>
-        </div>
-      </header>
-      <div id="catalogGrid" class="grid books-grid" aria-live="polite"></div>
-      <div id="catalogEmpty" class="empty-state" hidden>
-        <p>No se encontraron resultados.</p>
-      </div>
-    </section>
-
-    <!-- Carrito -->
-    <section id="cart" class="route-section" data-route-section hidden>
-      <header class="section-header">
-        <h2>Carrito</h2>
-      </header>
-      <div class="cart-layout">
-        <div class="cart-items" id="cartItems" aria-live="polite"></div>
-        <aside class="cart-summary">
-          <h3>Resumen</h3>
-          <dl class="totals">
-            <div><dt>Subtotal</dt><dd id="subtotalAmount">$0,00</dd></div>
-            <div><dt>Envío</dt><dd id="shippingAmount">$0,00</dd></div>
-            <div class="total"><dt>Total</dt><dd id="totalAmount">$0,00</dd></div>
-          </dl>
-          <button id="toCheckoutBtn" class="btn primary full">Ir a pagar</button>
-          <p class="hint">Al continuar aceptas los <a href="#terms" data-route>Términos y Condiciones</a>.</p>
-        </aside>
-      </div>
-      <div id="cartEmpty" class="empty-state" hidden>
-        <p>Tu carrito está vacío.</p>
-        <a href="#catalog" class="btn">Explorar libros</a>
-      </div>
-    </section>
-
-    <!-- Checkout / Pasarela de pago (simulada) -->
-    <section id="checkout" class="route-section" data-route-section hidden>
-      <header class="section-header">
-        <h2>Pago</h2>
-      </header>
-      <div class="checkout-layout">
-        <form id="checkoutForm" class="card" novalidate>
-          <h3>Datos de envío</h3>
-          <div class="form-grid">
-            <div class="field">
-              <label for="fullName">Nombre completo</label>
-              <input type="text" id="fullName" required />
+    <div class="container">
+        <section class="categories" id="categorias">
+            <h2>Categorías</h2>
+            <div class="category-list">
+                <div class="category-item">📖 Ficción</div>
+                <div class="category-item">🔬 Ciencia</div>
+                <div class="category-item">📚 Educación</div>
+                <div class="category-item">💼 Negocios</div>
+                <div class="category-item">🎨 Arte</div>
+                <div class="category-item">⚽ Deportes</div>
             </div>
-            <div class="field">
-              <label for="address">Dirección</label>
-              <input type="text" id="address" required />
-            </div>
-            <div class="field">
-              <label for="city">Ciudad</label>
-              <input type="text" id="city" required />
-            </div>
-            <div class="field">
-              <label for="zip">Código Postal</label>
-              <input type="text" id="zip" required />
-            </div>
-          </div>
-
-          <h3>Pago</h3>
-          <div class="card" style="background:transparent;border:none;padding:0;margin:.2rem 0 .6rem">
-            <p class="hint">El pago se procesa de forma segura con Stripe. Serás redirigido a la página de pago.</p>
-          </div>
-
-          <div class="field checkbox">
-            <input type="checkbox" id="acceptTerms" />
-            <label for="acceptTerms">Acepto los <a href="#terms" data-route>Términos y Condiciones</a></label>
-          </div>
-
-          <button type="submit" class="btn primary full" id="payBtn">Ir a pagar</button>
-          <p class="hint">Pasarela de pago real (Stripe) en modo prueba.</p>
-        </form>
-
-        <aside class="card order-summary">
-          <h3>Resumen del pedido</h3>
-          <div id="checkoutItems"></div>
-          <dl class="totals">
-            <div><dt>Subtotal</dt><dd id="coSubtotal">$0,00</dd></div>
-            <div><dt>Envío</dt><dd id="coShipping">$0,00</dd></div>
-            <div class="total"><dt>Total</dt><dd id="coTotal">$0,00</dd></div>
-          </dl>
-        </aside>
-      </div>
-
-      <div id="checkoutSuccess" class="success-state card" hidden>
-        <h3>¡Pago realizado con éxito!</h3>
-        <p>Tu pedido ha sido registrado. Puedes verlo en tu <a href="#profile" data-route>Perfil</a>.</p>
-        <a href="#catalog" class="btn">Seguir comprando</a>
-      </div>
-    </section>
-
-    <!-- Perfil de usuario -->
-    <section id="profile" class="route-section" data-route-section hidden>
-      <header class="section-header">
-        <h2>Perfil</h2>
-      </header>
-      <div id="profileContent" class="profile"></div>
-    </section>
-
-    <!-- Login / Registro -->
-    <section id="login" class="route-section" data-route-section hidden>
-      <header class="section-header">
-        <h2>Acceso</h2>
-      </header>
-      <div class="auth-forms">
-        <form id="loginForm" class="card" novalidate>
-          <h3>Ingresar</h3>
-          <div class="field">
-            <label for="loginEmail">Correo</label>
-            <input type="email" id="loginEmail" required />
-          </div>
-          <div class="field">
-            <label for="loginPassword">Contraseña</label>
-            <input type="password" id="loginPassword" minlength="6" required />
-          </div>
-          <button type="submit" class="btn primary full">Ingresar</button>
-        </form>
-
-        <form id="registerForm" class="card" novalidate>
-          <h3>Crear cuenta</h3>
-          <div class="field">
-            <label for="regName">Nombre</label>
-            <input type="text" id="regName" required />
-          </div>
-          <div class="field">
-            <label for="regEmail">Correo</label>
-            <input type="email" id="regEmail" required />
-          </div>
-          <div class="field">
-            <label for="regPassword">Contraseña</label>
-            <input type="password" id="regPassword" minlength="6" required />
-          </div>
-          <button type="submit" class="btn full">Registrarme</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- Términos y Condiciones -->
-    <section id="terms" class="route-section" data-route-section hidden>
-      <header class="section-header">
-        <h2>Términos y Condiciones</h2>
-      </header>
-      <article class="card prose">
-        <h3>Condiciones de uso</h3>
-        <p>Al utilizar esta plataforma aceptas nuestras políticas de compra, envío, devoluciones y privacidad. Esta es una demo funcional para uso local sin procesamiento de pagos real.</p>
-        <h3>Compras y devoluciones</h3>
-        <p>Las compras realizadas en la plataforma generan un pedido almacenado en tu perfil. Puedes solicitar cancelación dentro de las 24 horas mientras el pedido no haya sido enviado.</p>
-        <h3>Privacidad</h3>
-        <p>Los datos ingresados se almacenan localmente en tu navegador con fines de demostración.</p>
-        <h3>Soporte</h3>
-        <p>Para cualquier consulta, utiliza la sección de soporte.</p>
-      </article>
-    </section>
-
-    <!-- Soporte / Contacto -->
-    <section id="support" class="route-section" data-route-section hidden>
-      <header class="section-header">
-        <h2>Soporte</h2>
-      </header>
-      <div class="support-grid">
-        <section class="card">
-          <h3>Contáctanos</h3>
-          <form id="supportForm" novalidate>
-            <div class="field">
-              <label for="supName">Nombre</label>
-              <input type="text" id="supName" required />
-            </div>
-            <div class="field">
-              <label for="supEmail">Correo</label>
-              <input type="email" id="supEmail" required />
-            </div>
-            <div class="field">
-              <label for="supMsg">Mensaje</label>
-              <textarea id="supMsg" rows="5" required></textarea>
-            </div>
-            <button type="submit" class="btn">Enviar</button>
-          </form>
         </section>
-        <aside class="card">
-          <h3>Información</h3>
-          <ul class="contact-list">
-            <li><strong>Correo:</strong> soporte@libreriaweb.test</li>
-            <li><strong>Teléfono:</strong> +54 11 5555-5555</li>
-            <li><strong>Horario:</strong> Lun-Vie 9:00 a 18:00</li>
-            <li><strong>Redes:</strong> @libreriaweb</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> Librería Web. Todos los derechos reservados.</p>
-      <nav aria-label="Legal">
-        <a href="#terms" data-route>Términos</a>
-        <a href="#support" data-route>Soporte</a>
-      </nav>
+        <h2>Libros Destacados</h2>
+        <div class="filters">
+            <div class="filter-group">
+                <label>Ordenar por:</label>
+                <select>
+                    <option>Relevancia</option>
+                    <option>Precio: Menor a Mayor</option>
+                    <option>Precio: Mayor a Menor</option>
+                    <option>Más Vendidos</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Género:</label>
+                <select>
+                    <option>Todos</option>
+                    <option>Novela</option>
+                    <option>Suspenso</option>
+                    <option>Romance</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="books-grid">
+            <div class="book-card">
+                <div class="book-image">Portada del Libro</div>
+                <div class="book-info">
+                    <div class="book-title">El Código Da Vinci</div>
+                    <div class="book-author">Dan Brown</div>
+                    <div class="book-rating">⭐⭐⭐⭐⭐ (1.2k)</div>
+                    <div class="book-price"><span class="original">$15.99</span>$9.99</div>
+                    <button class="add-to-cart">Agregar al Carrito</button>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-image">Portada del Libro</div>
+                <div class="book-info">
+                    <div class="book-title">Cien Años de Soledad</div>
+                    <div class="book-author">Gabriel García Márquez</div>
+                    <div class="book-rating">⭐⭐⭐⭐⭐ (980)</div>
+                    <div class="book-price">$8.99</div>
+                    <button class="add-to-cart">Agregar al Carrito</button>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-image">Portada del Libro</div>
+                <div class="book-info">
+                    <div class="book-title">1984</div>
+                    <div class="book-author">George Orwell</div>
+                    <div class="book-rating">⭐⭐⭐⭐ (2.1k)</div>
+                    <div class="book-price">$7.99</div>
+                    <button class="add-to-cart">Agregar al Carrito</button>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-image">Portada del Libro</div>
+                <div class="book-info">
+                    <div class="book-title">El Principito</div>
+                    <div class="book-author">Antoine de Saint-Exupéry</div>
+                    <div class="book-rating">⭐⭐⭐⭐⭐ (3.5k)</div>
+                    <div class="book-price">$5.99</div>
+                    <button class="add-to-cart">Agregar al Carrito</button>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-image">Portada del Libro</div>
+                <div class="book-info">
+                    <div class="book-title">Orgullo y Prejuicio</div>
+                    <div class="book-author">Jane Austen</div>
+                    <div class="book-rating">⭐⭐⭐⭐⭐ (2.8k)</div>
+                    <div class="book-price"><span class="original">$12.99</span>$6.99</div>
+                    <button class="add-to-cart">Agregar al Carrito</button>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-image">Portada del Libro</div>
+                <div class="book-info">
+                    <div class="book-title">Sapiens</div>
+                    <div class="book-author">Yuval Noah Harari</div>
+                    <div class="book-rating">⭐⭐⭐⭐ (4.2k)</div>
+                    <div class="book-price">$14.99</div>
+                    <button class="add-to-cart">Agregar al Carrito</button>
+                </div>
+            </div>
+        </div>
     </div>
-  </footer>
 
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Sobre Nosotros</h3>
+                <ul>
+                    <li><a href="#">Acerca de LibroDigital</a></li>
+                    <li><a href="#">Nuestra Misión</a></li>
+                    <li><a href="#">Trabajar con nosotros</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Ayuda</h3>
+                <ul>
+                    <li><a href="#">Centro de Ayuda</a></li>
+                    <li><a href="#">Contacto</a></li>
+                    <li><a href="#">Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Términos de Servicio</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                    <li><a href="#">Política de Cookies</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LibroDigital. Todos los derechos reservados.</p>
+        </div>
+    </footer>
 </body>
 </html>
