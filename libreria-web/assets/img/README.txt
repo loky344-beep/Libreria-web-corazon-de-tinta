@@ -1,5 +1,4 @@
-Coloca aquí las imágenes de ejemplo para las portadas.
-Puedes usar imágenes libres (p. ej. de Unsplash, Pexels) y renombrarlas como:
+acavan las imagenes para las portadas y demas
 - ficcion1.jpg, ficcion2.jpg
 - autoayuda1.jpg, autoayuda2.jpg, autoayuda3.jpg
 - tecnologia1.jpg, tecnologia2.jpg, tecnologia3.jpg, tecnologia4.jpg
